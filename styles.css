@@ -1,0 +1,131 @@
+html {
+    background-color: #FAF7F8;
+    font-family: "Nunito", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: weight;
+    font-style: normal;
+}
+
+
+.the_logo {
+    background-color: #fff2f2;
+    font-weight: 100px;
+    border-radius: 10px;
+    padding: 20px;
+    border: 2px solid #6A2F4B;
+    color: #6A2F4B;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#logo_name,
+#logo_by {
+    margin: 5px;
+}
+
+.menu {
+    padding: 10px 20px;
+    border-radius: 5px;
+    background-color: #FAF7F8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 80px;
+}
+
+.menu a {
+    background-color: #F3DCE6;
+    color: #2A2A2A;
+    border: 2px solid #D6C2CC;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 18px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.menu a:hover {
+    background-color: #D8A8C0;
+}
+
+.our_slogen {
+    width: 100%;
+    overflow: hidden;
+    background-color: #A36887;
+    border-radius: 3px;
+    border-color: #A36887;
+    padding: 10px 0;
+    position: relative;
+}
+
+.slogen_content {
+    color: white;
+    white-space: nowrap;
+    font-size: 18px;
+    font-weight: 500;
+    font-weight: bold;
+    animation: slide 12s linear infinite;
+}
+
+.the_end {
+    padding: 10px;
+    background-color: #FAF7F8;
+    border: 1px solid #2A2A2A;
+    border-radius: 5px;
+    color: #2A2A2A;
+    margin-top: 10px;
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@media (max-width: 430px) {
+    .menu {
+        padding: 2px;
+        margin: 3px;
+    }
+
+    .menu ul {
+        flex-direction: row;
+        gap: 10px;
+        width: 100%;
+        align-items: center;
+    }
+
+    .menu a {
+        width: 100%;
+        text-align: center;
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu {
+        margin-right: 5px;
+    }
+
+    .menu ul {
+        gap: 40px;
+    }
+
+    .menu a {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+}

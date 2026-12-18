@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-title-he="Closets Queen — סידור ארונות מקצועי מאת נוי כהן">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closets Queen — Professional Closet Organization by Noy Cohen</title>
+    <script>try{if(localStorage.getItem('cq-lang')==='he'){document.documentElement.lang='he';document.documentElement.dir='rtl';}}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&family=Bellefair&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" />
+    <link rel="stylesheet" href="site.css?v=3">
+    <style>
+        .hero { padding: 60px 0 110px; }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .hero h1 { font-size: clamp(54px, 7.6vw, 104px); margin: 22px 0 0; }
+
+        .hero-lead { font-size: 19px; color: var(--muted); max-width: 520px; margin: 28px 0 40px; }
+        .hero-lead strong { color: var(--plum); }
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .hero-points {
+            display: flex;
+            gap: 34px;
+            margin-top: 56px;
+            padding-top: 30px;
+            border-top: 1px solid var(--line);
+            flex-wrap: wrap;
+        }
+
+        .hero-points div { display: flex; flex-direction: column; }
+        .hero-points b { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--plum-900); font-weight: 600; }
+        .hero-points span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: 8px; }
+
+        .hero-visual { position: relative; justify-self: center; width: min(470px, 100%); }
+
+        .arch {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            outline: 1px solid rgba(255, 255, 255, .6);
+            outline-offset: -14px;
+        }
+
+        .arch-ring {
+            position: absolute;
+            inset: -22px;
+            border-radius: 999px 999px calc(var(--radius-lg) + 20px) calc(var(--radius-lg) + 20px);
+            border: 1px solid var(--gold);
+            opacity: .55;
+            pointer-events: none;
+        }
+
+        .slides img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 1.2s var(--ease), transform 6s linear;
+        }
+
+        .slides img.active { opacity: 1; transform: scale(1); }
+
+        .slide-dots {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+            direction: ltr;
+        }
+
+        .slide-dots button {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            border: 0;
+            padding: 0;
+            background: rgba(255, 255, 255, .55);
+            cursor: pointer;
+            transition: width .4s var(--ease), background .3s;
+        }
+
+        .slide-dots button.active { width: 28px; background: #fff; }
+
+        .story-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+        .story { padding: 44px 42px; position: relative; overflow: hidden; }
+
+        .story .num {
+            position: absolute;
+            top: 22px;
+            inset-inline-end: 32px;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 84px;
+            line-height: 1;
+            font-weight: 600;
+            color: var(--blush);
+            transition: color .5s;
+        }
+
+        .story:hover .num { color: var(--rose-300); }
+        .story h3 { font-family: var(--serif); font-size: 32px; font-weight: 600; color: var(--plum-900); margin: 26px 0 12px; line-height: 1.1; }
+        .story p { margin: 0; color: var(--muted); }
+        .story strong { color: var(--plum); }
+
+        .story.quote { background: linear-gradient(150deg, var(--plum) 0%, var(--plum-900) 100%); border-color: transparent; color: #fff; }
+        .story.quote h3 { color: #fff; }
+        .story.quote p { color: rgba(255, 255, 255, .82); font-family: var(--serif); font-size: 22px; line-height: 1.5; font-style: italic; }
+        .story.quote .num { color: rgba(255, 255, 255, .08); }
+        .story.quote .icon-badge { background: rgba(255, 255, 255, .1); color: var(--gold-200); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); }
+        html[lang="he"] .story.quote p { font-style: normal; font-size: 20px; }
+
+        .process { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+
+        .process::before {
+            content: "";
+            position: absolute;
+            top: 36px;
+            left: 16%;
+            right: 16%;
+            height: 1px;
+            background: repeating-linear-gradient(90deg, var(--rose-300) 0 8px, transparent 8px 16px);
+        }
+
+        .step { text-align: center; padding: 0 24px; position: relative; }
+
+        .step .dot {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 26px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            color: var(--plum);
+            box-shadow: var(--shadow-sm), 0 0 0 10px var(--cream);
+        }
+
+        .step .dot .material-symbols-outlined { font-size: 30px; }
+        .step h4 { font-family: var(--serif); font-size: 26px; margin: 0 0 8px; color: var(--plum-900); font-weight: 600; }
+        .step p { color: var(--muted); margin: 0; font-size: 16px; }
+
+        @media (max-width: 960px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 70px; }
+            .hero { padding-top: 30px; }
+            .story-grid { grid-template-columns: 1fr; }
+            .process { grid-template-columns: 1fr; gap: 50px; }
+            .process::before { display: none; }
+        }
+
+        @media (max-width: 520px) {
+            .story { padding: 36px 28px; }
+            .hero-points { gap: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrap nav-bar">
+            <a class="brand" href="index.html">
+                <span class="brand-mark"><span class="material-symbols-outlined">checkroom</span></span>
+                <span class="brand-text"><span class="brand-name">Closets Queen</span><span class="brand-by" data-i18n="brand.by">By Noy Cohen</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="pricelist.html" data-i18n="nav.prices">Prices</a></li>
+                <li><a href="pictures.html" data-i18n="nav.reviews">Reviews</a></li>
+                <li><a href="tips.html" data-i18n="nav.tips">Tips</a></li>
+                <li><a class="nav-cta" href="contactus.html" data-i18n="nav.contact">Contact Us</a></li>
+            </ul>
+            <div class="nav-tools">
+                <button class="lang-toggle" type="button" aria-label="Switch language / החלפת שפה"><span class="material-symbols-outlined">translate</span><span class="lang-label">עברית</span></button>
+                <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <span class="eyebrow reveal" data-i18n="home.eyebrow">Professional closet organization</span>
+                    <h1 class="display reveal" style="--d:.1s" data-i18n="home.title">Organized life.<br><em>Better life.</em></h1>
+                    <p class="hero-lead reveal" style="--d:.2s" data-i18n="home.lead">We provide professional closet organization services
+                        <strong>tailored to your needs and comfort</strong>. When your space is organized &ndash;
+                        we're happy too!</p>
+                    <div class="hero-actions reveal" style="--d:.3s">
+                        <a class="btn btn-primary" href="contactus.html"><span data-i18n="home.book">Book your closet</span> <span class="material-symbols-outlined arr">arrow_forward</span></a>
+                        <a class="btn btn-ghost" href="pictures.html" data-i18n="home.seeba">See before &amp; after</a>
+                    </div>
+                    <div class="hero-points reveal" style="--d:.4s">
+                        <div><b>6</b><span data-i18n="home.p1">Years organizing</span></div>
+                        <div><b>100%</b><span data-i18n="home.p2">Personal approach</span></div>
+                        <div><b data-i18n="home.p3b">At home</b><span data-i18n="home.p3">Visits &amp; upkeep</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal" style="--d:.2s">
+                    <div class="arch-ring"></div>
+                    <div class="arch" id="slider" aria-roledescription="carousel">
+                        <div class="slides">
+                            <img src="home pic 2.jpg" alt="Organized walk-in closet with folded sweaters" class="active">
+                            <img src="home pic 5.jpg" alt="Organized closet">
+                            <img src="home pic 3.jpg" alt="Organized closet shelves">
+                            <img src="home pic.jpg" alt="Neatly organized wardrobe">
+                            <img src="homepicture.jpg" alt="Organized closet by Closets Queen">
+                        </div>
+                        <div class="slide-dots"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span data-i18n="m1">Organized life. Better life.</span><span data-i18n="m2">Tailored to your needs</span><span data-i18n="m3">Every item has its place</span><span data-i18n="m4">Ongoing maintenance</span>
+                <span data-i18n="m1">Organized life. Better life.</span><span data-i18n="m2">Tailored to your needs</span><span data-i18n="m3">Every item has its place</span><span data-i18n="m4">Ongoing maintenance</span>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow" data-i18n="home.storyEyebrow">The story</span>
+                    <h2 class="display" data-i18n="home.storyTitle">Meet the <em>Closets Queen</em></h2>
+                </div>
+
+                <div class="story-grid">
+                    <article class="card story reveal">
+                        <span class="num">01</span>
+                        <span class="icon-badge"><span class="material-symbols-outlined">checkroom</span></span>
+                        <h3 data-i18n="s1.t">Our Service</h3>
+                        <p data-i18n="s1.p">We provide professional closet organization services <strong>tailored to your needs and
+                                comfort</strong>. When your space is organized &ndash; we're happy too!</p>
+                    </article>
+
+                    <article class="card story quote reveal" style="--d:.1s">
+                        <span class="num">02</span>
+                        <span class="icon-badge"><span class="material-symbols-outlined">format_quote</span></span>
+                        <h3 data-i18n="s2.t">Our Motto</h3>
+                        <p data-i18n="s2.p">&ldquo;I listen to my clients and bring their vision to life. I also teach helpful tips, such
+                            as how to keep their closet organized, and I come to their home for ongoing maintenance.
+                            It's important to me that my clients are satisfied, that their clothes are easily
+                            accessible, and that they can maintain the organization on their own.&rdquo;</p>
+                    </article>
+
+                    <article class="card story reveal">
+                        <span class="num">03</span>
+                        <span class="icon-badge"><span class="material-symbols-outlined">person</span></span>
+                        <h3 data-i18n="s3.t">A Little About The Owner</h3>
+                        <p data-i18n="s3.p">My name is <strong>Noy Cohen</strong>, I'm 22 years old. I'm a third-year Industrial
+                            Engineering and Management student and I've also been organizing clothes for six years.</p>
+                    </article>
+
+                    <article class="card story reveal" style="--d:.1s">
+                        <span class="num">04</span>
+                        <span class="icon-badge"><span class="material-symbols-outlined">diamond</span></span>
+                        <h3 data-i18n="s4.t">Why Did I Start Closets Queen?</h3>
+                        <p data-i18n="s4.p">I've always had a passion for order and organization, and I love when everything has its own
+                            place. Over the years, I've learned to understand different types of people and to tailor
+                            the perfect closet for each family.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 0;">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
+                    <h2 class="display" data-i18n="how.title">Three steps to a <em>calmer closet</em></h2>
+                </div>
+                <div class="process">
+                    <div class="step reveal">
+                        <div class="dot"><span class="material-symbols-outlined">hearing</span></div>
+                        <h4 data-i18n="how.1t">I listen</h4>
+                        <p data-i18n="how.1p">We talk about your space, your habits and the vision you have for your closet.</p>
+                    </div>
+                    <div class="step reveal" style="--d:.12s">
+                        <div class="dot"><span class="material-symbols-outlined">dresser</span></div>
+                        <h4 data-i18n="how.2t">I organize</h4>
+                        <p data-i18n="how.2p">Everything gets its own place &ndash; easy to see, easy to reach, pleasing to the eye.</p>
+                    </div>
+                    <div class="step reveal" style="--d:.24s">
+                        <div class="dot"><span class="material-symbols-outlined">school</span></div>
+                        <h4 data-i18n="how.3t">You keep it</h4>
+                        <p data-i18n="how.3p">I teach you simple habits to maintain it, and come back for ongoing maintenance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band reveal">
+            <div>
+                <span class="eyebrow" data-i18n="cta.eyebrow">Ready when you are</span>
+                <h2 class="display" style="margin-top:14px" data-i18n="cta.title">Let's make your closet <em>a joy to open.</em></h2>
+                <p data-i18n="cta.text">Tell me a little about your space and I'll get back to you as soon as possible.</p>
+            </div>
+            <div class="cta-actions">
+                <a class="btn btn-primary" href="contactus.html"><span data-i18n="cta.contact">Contact me</span> <span class="material-symbols-outlined arr">arrow_forward</span></a>
+                <a class="btn btn-ghost" href="pricelist.html" data-i18n="cta.prices">View prices</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <a class="brand" href="index.html">
+                    <span class="brand-mark"><span class="material-symbols-outlined">checkroom</span></span>
+                    <span class="brand-text"><span class="brand-name">Closets Queen</span><span class="brand-by" data-i18n="brand.by">By Noy Cohen</span></span>
+                </a>
+                <nav class="footer-links">
+                    <a href="index.html" data-i18n="nav.home">Home</a><a href="pricelist.html" data-i18n="nav.prices">Prices</a><a href="pictures.html" data-i18n="nav.reviews">Reviews</a><a href="tips.html" data-i18n="nav.tips">Tips</a><a href="contactus.html" data-i18n="foot.contact">Contact</a><a href="support.html" data-i18n="foot.support">Support</a>
+                </nav>
+            </div>
+            <div class="footer-note">
+                <span>&copy; <span id="year">2026</span> Closets Queen. <span data-i18n="foot.rights">All rights reserved.</span></span>
+                <span data-i18n="foot.help">Problems with the website? <a href="support.html">Get support</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="i18n.js?v=3"></script>
+    <script src="site.js?v=3"></script>
+    <script>
+        (function () {
+            const slider = document.getElementById('slider');
+            const imgs = Array.from(slider.querySelectorAll('.slides img'));
+            const dotsBox = slider.querySelector('.slide-dots');
+            let i = 0, timer;
+
+            imgs.forEach((_, n) => {
+                const b = document.createElement('button');
+                b.setAttribute('aria-label', 'Show image ' + (n + 1));
+                if (n === 0) b.classList.add('active');
+                b.addEventListener('click', () => { go(n); restart(); });
+                dotsBox.appendChild(b);
+            });
+            const dots = Array.from(dotsBox.children);
+
+            function go(n) {
+                imgs[i].classList.remove('active'); dots[i].classList.remove('active');
+                i = n;
+                imgs[i].classList.add('active'); dots[i].classList.add('active');
+            }
+            function restart() { clearInterval(timer); timer = setInterval(() => go((i + 1) % imgs.length), 5000); }
+
+            slider.addEventListener('mouseenter', () => clearInterval(timer));
+            slider.addEventListener('mouseleave', restart);
+            restart();
+        })();
+    </script>
+</body>
+
+</html>
