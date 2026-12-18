@@ -3,7 +3,7 @@
 **Professional closet organization by Noy Cohen**
 *Organized life. Better life.*
 
-🌐 **Live site:** https://noycohen240.github.io/work/
+🌐 **Live site:** https://noycohen240.github.io/Closet-Queen/
 
 [עברית למטה ⬇](#-עברית)
 
@@ -75,7 +75,7 @@ Every translatable piece of text has a `data-i18n="key"` attribute in the HTML. 
 
 **חיים מסודרים. חיים טובים יותר.**
 
-🌐 **האתר החי:** https://noycohen240.github.io/work/
+🌐 **האתר החי:** https://noycohen240.github.io/Closet-Queen/
 
 זה האתר של שירות מקצועי לסידור ארונות. באתר אפשר להכיר את השירות ואת הבעלים, לראות מחירון, לקרוא המלצות של לקוחות ולראות תמונות לפני ואחרי, לקבל טיפים לסידור ולהשאיר פרטים ליצירת קשר.
 
