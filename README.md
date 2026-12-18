@@ -4,7 +4,7 @@
 
 *Organized Life. Better Life.*
 
-**Live Website:** [https://noycohen240.github.io/Closet-Queen/](https://noycohen240.github.io/Closet-Queen/)
+**Live Website:** [https://noycohen240.github.io/Closets_Queen/](https://noycohen240.github.io/Closets_Queen/)
 
 ---
 
