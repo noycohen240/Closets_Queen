@@ -1,105 +1,106 @@
-# 👑 Closets Queen
+# Closets Queen
 
-**Professional closet organization by Noy Cohen**
-*Organized life. Better life.*
+**Professional Closet Organization by Noy Cohen**
 
-🌐 **Live site:** https://noycohen240.github.io/Closet-Queen/
+*Organized Life. Better Life.*
 
-[עברית למטה ⬇](#-עברית)
+**Live Website:** [https://noycohen240.github.io/Closet-Queen/](https://noycohen240.github.io/Closet-Queen/)
 
 ---
 
-## About
+## About the Project
 
-Closets Queen is the website of a professional closet-organization service. It introduces the service and its owner, lists prices, shows client reviews with before-and-after photos, shares organizing tips, and lets visitors get in touch.
+Closets Queen is a bilingual website for a professional closet organization service founded by Noy Cohen.
 
-The whole site works in **English and Hebrew**: one click on the language button switches every page, including a full right-to-left layout.
+The website provides visitors with information about the service, pricing, customer reviews, before-and-after photos, and practical organization tips. It also includes a contact form for potential clients.
 
-## Pages
+The website supports both English and Hebrew, with a fully implemented RTL layout for Hebrew. Visitors can switch between languages, and their language preference is saved while navigating between pages.
 
-| Page | File | What's on it |
-|------|------|--------------|
-| Home | `index.html` | Hero with photo slideshow, the story behind Closets Queen, how it works |
-| Prices | `pricelist.html` | Price cards by closet size, plus important notes |
-| Reviews | `pictures.html` | Client reviews, messages in a phone mockup, before & after gallery |
-| Tips | `tips.html` | Seven tips for keeping your closet organized |
-| Contact | `contactus.html` | Contact form |
-| Support | `support.html` | Technical help and website policy |
+## Website Pages
 
-## Features
+| Page | File | Description |
+|---|---|---|
+| Home | `index.html` | Introduction, image slideshow, service overview and workflow. |
+| Pricing | `pricelist.html` | Pricing plans based on closet size and service details. |
+| Reviews | `pictures.html` | Customer testimonials and before-and-after gallery. |
+| Tips | `tips.html` | Practical tips for maintaining an organized closet. |
+| Contact | `contactus.html` | Contact form and inquiry information. |
+| Support | `support.html` | Technical support and website policies. |
 
-- ✨ Luxury design in plum, blush and gold, with elegant serif headings
-- 🌍 English / Hebrew switch with full RTL support; the choice is remembered between pages
-- 📱 Responsive layout with a mobile menu
-- 🖼️ Automatic photo slideshow and a click-to-enlarge before & after gallery
-- 🎞️ Gentle fade-in animations on scroll, turned off for visitors who prefer reduced motion
+## Key Features
 
-## Built with
+- **Bilingual Interface:** English and Hebrew support with a complete RTL layout.
+- **Responsive Design:** Optimized for desktop, tablet and mobile devices.
+- **Interactive Navigation:** Mobile-friendly navigation menu.
+- **Image Slideshow:** Automatic slideshow on the homepage.
+- **Before & After Gallery:** Interactive image gallery with enlarged previews.
+- **Scroll Animations:** Smooth visual transitions throughout the website.
+- **Language Persistence:** Remembers the visitor's language preference across pages.
 
-Plain **HTML, CSS and JavaScript**, with no frameworks and no build step.
+## Technologies
 
-- Fonts: Cormorant Garamond & Nunito (English), Bellefair & Heebo (Hebrew), from Google Fonts
-- Icons: Google Material Symbols
+The website was developed using:
 
-## Project structure
+- HTML5
+- CSS3
+- JavaScript
 
+Additional resources:
+- **Google Fonts:** Cormorant Garamond, Nunito, Bellefair and Heebo.
+- **Google Material Symbols:** Interface icons.
+
+No frameworks or build tools are required.
+
+## Project Structure
+
+```text
+Closet-Queen/
+│
+├── index.html
+├── pricelist.html
+├── pictures.html
+├── tips.html
+├── contactus.html
+├── support.html
+│
+├── site.css
+├── site.js
+├── i18n.js
+│
+└── Images/
+    └── *.jpg
 ```
-├── index.html, pricelist.html, pictures.html, tips.html, contactus.html, support.html
-├── site.css     # shared design for all pages
-├── site.js      # menu, scroll animations, language switch
-├── i18n.js      # all Hebrew translations
-└── *.jpg        # photos
+
+## Running Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/noycohen240/Closet-Queen.git
 ```
 
-## Run it locally
-
-Open `index.html` in a browser, or serve the folder with a small local server:
+Navigate to the project folder and start a local server:
 
 ```bash
 python -m http.server 5500
 ```
 
-Then go to http://localhost:5500
+Open the following address in your browser:
 
-## Editing the Hebrew text
+```text
+http://localhost:5500
+```
 
-Every translatable piece of text has a `data-i18n="key"` attribute in the HTML. The English text lives in the HTML itself, and the Hebrew text for each key lives in `i18n.js`. To change a Hebrew sentence, edit its line in `i18n.js`.
+Alternatively, open `index.html` directly in your browser.
 
----
+## Language Management
 
-## 🇮🇱 עברית
+The website uses a centralized translation system.
 
-<div dir="rtl">
+English content is defined directly in the HTML files, while Hebrew translations are maintained in `i18n.js`.
 
-### Closets Queen — סידור ארונות מקצועי מאת נוי כהן
-
-**חיים מסודרים. חיים טובים יותר.**
-
-🌐 **האתר החי:** https://noycohen240.github.io/Closet-Queen/
-
-זה האתר של שירות מקצועי לסידור ארונות. באתר אפשר להכיר את השירות ואת הבעלים, לראות מחירון, לקרוא המלצות של לקוחות ולראות תמונות לפני ואחרי, לקבל טיפים לסידור ולהשאיר פרטים ליצירת קשר.
-
-**האתר כולו באנגלית ובעברית**: לחיצה אחת על כפתור השפה מחליפה את כל העמודים, כולל כיוון מימין לשמאל.
-
-### מה יש באתר
-
-- **בית:** תמונות מתחלפות, הסיפור של Closets Queen ואיך זה עובד
-- **מחירון:** מחירים לפי גודל ארון והערות חשובות
-- **המלצות:** המלצות של לקוחות וגלריית לפני ואחרי
-- **טיפים:** שבעה טיפים לשמירה על ארון מסודר
-- **צרו קשר:** טופס יצירת קשר
-- **תמיכה:** עזרה טכנית ומדיניות האתר
-
-### נבנה עם
-
-HTML, CSS ו-JavaScript בלבד, בלי ספריות חיצוניות.
-
-### עריכת הטקסט בעברית
-
-כל הטקסטים בעברית נמצאים בקובץ `i18n.js`. כדי לשנות משפט, עורכים את השורה שלו בקובץ.
-
-</div>
+Each translatable element is associated with a `data-i18n` attribute, allowing the JavaScript language system to update the content dynamically.
 
 ---
 
-© Closets Queen. All rights reserved.
+## עברית
